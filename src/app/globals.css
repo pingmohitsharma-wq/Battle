@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+:root {
+  --background: #12101f;
+  --foreground: #f4f2ff;
+  --purple: #7c3aed;
+  --purple-light: #a78bfa;
+  --purple-dark: #5b21b6;
+  --lavender: #ede9fe;
+  --lavender-muted: #ddd6fe;
+  --card-dark: #1e1b2e;
+  --card-light: #f3f0ff;
+  --green: #10b981;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 50% at 10% 0%, rgba(124, 58, 237, 0.18), transparent),
+    radial-gradient(ellipse 50% 40% at 90% 100%, rgba(91, 33, 182, 0.15), transparent);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.bento-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(12, 1fr);
+}
+
+@media (max-width: 768px) {
+  .bento-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+button:focus-visible {
+  outline: 2px solid rgba(167, 139, 250, 0.5);
+  outline-offset: 2px;
+}
